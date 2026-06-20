@@ -1,0 +1,17 @@
+# Next.js 16 on Netlify: let @netlify/plugin-nextjs v5 auto-configure the build
+# (zero-config). No explicit [build] command/publish — the plugin owns the
+# output dir; pinning publish=".next" is the v5 footgun we are avoiding.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# SITE_SLUG is fixed for this site — baked in, NOT a buyer prompt.
+[build.environment]
+  SITE_SLUG = "gandr-landscaping"
+
+# The four values the buyer fills in during the Deploy-to-Netlify button flow.
+# Placeholders below render as field labels in the button UI.
+[template.environment]
+  NEXT_PUBLIC_SUPABASE_URL = "Your Supabase Project URL — Supabase → Project Settings → API → Project URL"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "Your Supabase anon public key — Project Settings → API"
+  SUPABASE_SERVICE_ROLE_KEY = "Your Supabase service_role key (keep secret) — Project Settings → API"
+  OWNER_EMAIL = "The email you will use to log in and edit your site"
